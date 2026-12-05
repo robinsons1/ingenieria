@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   Ingeniería & Automatización by Ingversia — legal.css v4.0
-   Estilos para /privacidad/, /terminos/ y /404.html
+   Ingeniería & Automatización by Ingversia — legal.css v5.0
+   Estilos para /privacidad/, /terminos/ y /404.html · Paleta Brand Board
    ═══════════════════════════════════════════════════════════════════════════ */
 
 .legal-container {
@@ -22,17 +22,17 @@
 .legal-title {
   font-family: var(--font-display);
   font-size: clamp(1.85rem, 3.8vw, 2.8rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  letter-spacing: -0.028em;
   line-height: 1.15;
-  color: var(--text-primary);
+  color: var(--brand-navy);
   max-width: 820px;
   text-wrap: balance;
 }
 
 .legal-subtitle {
   font-size: 1rem;
-  color: var(--text-secondary);
+  color: var(--text-muted);
   max-width: 700px;
   line-height: 1.65;
 }
@@ -48,6 +48,7 @@
 .meta-chip {
   font-family: var(--font-mono);
   font-size: 0.74rem;
+  font-weight: 600;
   color: var(--eng-cyan-bright);
   background: var(--eng-cyan-dim);
   border: 1px solid var(--border-cyan);
@@ -69,13 +70,15 @@
   border-radius: 14px;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-panel);
   text-decoration: none;
-  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
 .toc-card:hover {
   background: var(--bg-card-hover);
-  border-color: var(--border-cyan);
+  border-color: var(--eng-cyan);
+  box-shadow: var(--shadow-panel-hover);
   transform: translateY(-2px);
 }
 
@@ -85,7 +88,7 @@
   font-weight: 700;
   color: var(--eng-cyan-bright);
   background: var(--eng-cyan-dim);
-  border: 1px solid rgba(6, 182, 212, 0.28);
+  border: 1px solid var(--border-cyan);
   padding: 4px 8px;
   border-radius: 8px;
   flex-shrink: 0;
@@ -94,16 +97,16 @@
 .toc-card strong {
   font-size: 0.84rem;
   font-weight: 600;
-  color: var(--text-primary);
+  color: var(--text-ink);
   line-height: 1.3;
 }
 
 .policy-card {
   background: var(--bg-card);
-  border: 1px solid var(--border-medium);
-  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
   padding: 40px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--shadow-panel);
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -125,13 +128,14 @@
 
 .policy-section .section-kicker {
   margin-bottom: 2px;
+  align-self: flex-start;
 }
 
 .policy-section h2 {
   font-family: var(--font-display);
   font-size: 1.28rem;
-  font-weight: 800;
-  color: var(--text-primary);
+  font-weight: 700;
+  color: var(--brand-navy);
 }
 
 .policy-section p {
@@ -140,10 +144,15 @@
   line-height: 1.72;
 }
 
+.policy-section p strong {
+  color: var(--text-ink);
+}
+
 .policy-section a {
   color: var(--eng-cyan-bright);
   text-decoration: underline;
   text-underline-offset: 3px;
+  font-weight: 500;
 }
 
 .policy-grid {
@@ -156,7 +165,7 @@
 .mini-card {
   padding: 16px 18px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
 }
 
@@ -164,7 +173,7 @@
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
-  color: var(--eng-amber-soft);
+  color: var(--eng-cyan-bright);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 6px;
@@ -179,8 +188,9 @@
 .policy-callout {
   padding: 16px 20px;
   border-radius: 14px;
-  background: rgba(6, 182, 212, 0.08);
-  border: 1px solid rgba(6, 182, 212, 0.28);
+  background: var(--eng-cyan-dim);
+  border: 1px solid var(--border-cyan);
+  color: var(--text-secondary);
 }
 
 .policy-callout-title {
@@ -203,14 +213,14 @@
 }
 
 .policy-list strong {
-  color: var(--text-primary);
+  color: var(--text-ink);
 }
 
 .sub-block {
   margin-top: 8px;
   padding: 18px 20px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
@@ -221,13 +231,14 @@
   font-family: var(--font-display);
   font-size: 1.02rem;
   font-weight: 700;
-  color: var(--text-primary);
+  color: var(--brand-navy);
 }
 
 .legal-table-wrap {
   overflow-x: auto;
   border-radius: 14px;
   border: 1px solid var(--border-subtle);
+  background: #FFFFFF;
 }
 
 .legal-table {
@@ -245,14 +256,14 @@
 }
 
 .legal-table th {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--bg-base);
   font-family: var(--font-display);
   font-weight: 700;
-  color: var(--text-primary);
+  color: var(--brand-navy);
 }
 
 .legal-table td {
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }
 
 .legal-table tr:last-child td {
@@ -272,15 +283,15 @@
   max-width: 680px;
   width: 100%;
   padding: 44px 34px;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   background: var(--bg-card);
-  border: 1px solid var(--border-medium);
+  border: 1px solid var(--border-subtle);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 16px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-panel);
 }
 
 .notfound-code {
@@ -293,13 +304,18 @@
 .notfound-title {
   font-family: var(--font-display);
   font-size: 1.55rem;
-  font-weight: 800;
+  font-weight: 700;
+  color: var(--brand-navy);
 }
 
 .notfound-desc {
   color: var(--text-muted);
   font-size: 0.96rem;
   max-width: 520px;
+}
+
+.notfound-desc strong {
+  color: var(--text-ink);
 }
 
 .notfound-links {

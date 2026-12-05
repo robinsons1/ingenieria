@@ -1,10 +1,7 @@
-<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<svg width="88" height="88" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Símbolo Ingeniería by Ingversia">
   <title>Símbolo Ingeniería by Ingversia</title>
-  <rect x="2" y="2" width="196" height="196" rx="42" fill="#0b1324" stroke="#1e3354" stroke-width="4"/>
-  <!-- Módulos base -->
-  <rect x="30" y="30" width="64" height="64" rx="14" fill="#f8fafc"/>
-  <rect x="106" y="30" width="64" height="64" rx="14" fill="#f8fafc"/>
-  <rect x="30" y="106" width="64" height="64" rx="14" fill="#f8fafc"/>
-  <!-- Módulo Ingeniería (Cian Técnico) -->
-  <rect x="106" y="106" width="64" height="64" rx="14" fill="#06b6d4"/>
+  <rect x="0" y="0" width="40" height="40" rx="8" fill="#0F2A5C"/>
+  <rect x="48" y="0" width="40" height="40" rx="8" fill="#06B6D4"/>
+  <rect x="0" y="48" width="40" height="40" rx="8" fill="#06B6D4"/>
+  <rect x="48" y="48" width="40" height="40" rx="8" fill="#0F2A5C"/>
 </svg>

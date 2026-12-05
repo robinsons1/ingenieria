@@ -193,7 +193,7 @@
 
   <!-- ══ PRECARGA FUENTES LOCALES Y ESTILOS ══ -->
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=6.0">
+  <link rel="stylesheet" href="/css/styles.css?v=6.2">
 </head>
 <body id="top">
 
@@ -400,55 +400,293 @@
             </div>
           </div>
 
-          <aside class="telemetry-board" aria-label="Resumen técnico de los 4 frentes de servicio">
-            <div class="board-header">
-              <div class="board-title">
-                <span>Especialidades Activas</span>
+          <aside class="hero-live-stage" id="heroLiveStage" data-mode="net" aria-label="Simulador interactivo de ingeniería aplicada">
+            <div class="live-stage-head">
+              <div class="live-tabs" role="tablist" aria-label="Especialidad del simulador">
+                <button type="button" class="live-tab is-active" data-live-tab="net" role="tab" aria-selected="true">
+                  <span class="live-tab-dot live-tab-dot--net" aria-hidden="true"></span>
+                  <span>NET</span>
+                </button>
+                <button type="button" class="live-tab" data-live-tab="hw" role="tab" aria-selected="false">
+                  <span class="live-tab-dot live-tab-dot--hw" aria-hidden="true"></span>
+                  <span>HW</span>
+                </button>
+                <button type="button" class="live-tab" data-live-tab="plc" role="tab" aria-selected="false">
+                  <span class="live-tab-dot live-tab-dot--plc" aria-hidden="true"></span>
+                  <span>PLC</span>
+                </button>
+                <button type="button" class="live-tab" data-live-tab="doc" role="tab" aria-selected="false">
+                  <span class="live-tab-dot live-tab-dot--doc" aria-hidden="true"></span>
+                  <span>DOC</span>
+                </button>
               </div>
-              <span class="board-status">Operación Verificada</span>
+              <span class="live-status-pill" id="heroLiveStatus" aria-live="polite">EN VIVO</span>
             </div>
 
-            <div class="board-body">
-              <a href="/redes-mikrotik/" class="board-row">
-                <span class="board-code board-code--net">01 · NET</span>
-                <div class="board-info">
-                  <strong>Redes MikroTik &amp; Failover Dual-WAN</strong>
-                  <span>Conmutación recursiva real, WireGuard/Tailscale y servidores locales</span>
-                </div>
-                <span class="board-metric">Prueba en vivo →</span>
-              </a>
-
-              <a href="/electronica-pcb/" class="board-row">
-                <span class="board-code board-code--hw">02 · HW</span>
-                <div class="board-info">
-                  <strong>Electrónica, PCBs &amp; Firmware</strong>
-                  <span>Diseño PCB 1–2 capas, microcontroladores, armado THT y BerdeX 3D</span>
-                </div>
-                <span class="board-metric">Banco THT →</span>
-              </a>
-
-              <a href="/automatizacion-plc/" class="board-row">
-                <span class="board-code board-code--plc">03 · PLC</span>
-                <div class="board-info">
-                  <strong>Automatización Industrial &amp; Telemetría</strong>
-                  <span>PLCs, tableros, Modbus/4-20 mA, alertas y respaldo con demo NEXUS</span>
-                </div>
-                <span class="board-metric">Edge + HMI →</span>
-              </a>
-
-              <a href="/manuales/" class="board-row">
-                <span class="board-code board-code--doc">04 · DOC</span>
-                <div class="board-info">
-                  <strong>Manuales &amp; Levantamiento Técnico</strong>
-                  <span>Ingeniería inversa documentada, diagramas eléctricos y guías de falla</span>
-                </div>
-                <span class="board-metric">Auditoría →</span>
-              </a>
+            <div class="live-control-bar">
+              <strong class="live-heading" id="heroLiveHeading">Failover Dual-WAN Recursivo · MikroTik</strong>
+              <button type="button" class="live-sim-btn" id="heroLiveSimBtn" aria-pressed="false">⚡ Simular corte WAN 1</button>
             </div>
 
-            <div class="board-footer">
-              <span>Respaldo real en producción:</span>
-              <a href="https://nexus.ingversia.com" target="_blank" rel="noopener noreferrer">Explorar Demo NEXUS ↗</a>
+            <div class="live-svg-wrap">
+              <!-- Escena 1: NET (MikroTik Dual-WAN) -->
+              <svg class="live-scene is-active" data-live-scene="net" viewBox="0 0 540 270" role="img" aria-label="Simulador interactivo de failover Dual-WAN en MikroTik">
+                <!-- Conexiones base -->
+                <path class="sig-track sig-wan1" d="M 148 75 C 172 75, 172 108, 196 108"/>
+                <path class="sig-pulse sig-pulse--cyan sig-wan1-pulse" d="M 148 75 C 172 75, 172 108, 196 108"/>
+
+                <path class="sig-track sig-wan2" d="M 148 195 C 172 195, 172 162, 196 162"/>
+                <path class="sig-pulse sig-pulse--ok sig-wan2-pulse" d="M 148 195 C 172 195, 172 162, 196 162"/>
+
+                <path class="sig-track sig-out" d="M 344 92 C 368 92, 368 60, 392 60"/>
+                <path class="sig-pulse sig-pulse--cyan sig-out-pulse" d="M 344 92 C 368 92, 368 60, 392 60"/>
+
+                <path class="sig-track sig-out" d="M 344 135 L 392 135"/>
+                <path class="sig-pulse sig-pulse--cyan sig-out-pulse sig-delay-1" d="M 344 135 L 392 135"/>
+
+                <path class="sig-track sig-out" d="M 344 178 C 368 178, 368 210, 392 210"/>
+                <path class="sig-pulse sig-pulse--cyan sig-out-pulse sig-delay-2" d="M 344 178 C 368 178, 368 210, 392 210"/>
+
+                <!-- Nodo WAN 1 -->
+                <g class="node-wan1">
+                  <rect class="svg-card" x="14" y="32" width="134" height="86" rx="12"/>
+                  <rect class="svg-badge-bg" x="26" y="44" width="76" height="18" rx="9"/>
+                  <text class="svg-badge-txt" id="svgWan1State" x="64" y="56" text-anchor="middle">ACTIVA</text>
+                  <text class="svg-title" x="26" y="83">WAN 1 · Fibra</text>
+                  <text class="svg-sub" id="svgWan1Sub" x="26" y="102">1.1.1.1 OK</text>
+                </g>
+
+                <!-- Nodo WAN 2 -->
+                <g class="node-wan2">
+                  <rect class="svg-card" x="14" y="152" width="134" height="86" rx="12"/>
+                  <rect class="svg-badge-bg" x="26" y="164" width="76" height="18" rx="9"/>
+                  <text class="svg-badge-txt" id="svgWan2State" x="64" y="176" text-anchor="middle">STANDBY</text>
+                  <text class="svg-title" x="26" y="203">WAN 2 · Backup</text>
+                  <text class="svg-sub" id="svgWan2Sub" x="26" y="222">8.8.4.4 listo</text>
+                </g>
+
+                <!-- Núcleo MikroTik -->
+                <g class="node-core">
+                  <rect class="svg-core-card" x="196" y="42" width="148" height="186" rx="14"/>
+                  <rect class="svg-core-bar" x="196" y="42" width="148" height="4" rx="2"/>
+                  <circle class="svg-led svg-led-1" cx="214" cy="62" r="3.5"/>
+                  <circle class="svg-led svg-led-2" cx="227" cy="62" r="3.5"/>
+                  <circle class="svg-led svg-led-3" cx="240" cy="62" r="3.5"/>
+                  <circle class="svg-led svg-led-4" cx="253" cy="62" r="3.5"/>
+                  <text class="svg-kicker" x="270" y="90" text-anchor="middle">ROUTEROS</text>
+                  <text class="svg-core-title" x="270" y="114" text-anchor="middle">MikroTik</text>
+                  <text class="svg-sub" x="270" y="134" text-anchor="middle">Rutas Recursivas</text>
+                  <rect class="svg-pill-box" x="210" y="152" width="120" height="28" rx="8"/>
+                  <text class="svg-pill-txt" id="svgMkState" x="270" y="170" text-anchor="middle">WAN 1 · 1.1.1.1</text>
+                  <text class="svg-sub" x="270" y="206" text-anchor="middle">Hardening + .rsc</text>
+                </g>
+
+                <!-- Destinos derecha -->
+                <g class="node-dest">
+                  <rect class="svg-card" x="392" y="28" width="134" height="64" rx="11"/>
+                  <text class="svg-kicker" x="405" y="50">CONTINUIDAD</text>
+                  <text class="svg-title" x="405" y="70">POS &amp; Factura</text>
+                </g>
+                <g class="node-dest">
+                  <rect class="svg-card" x="392" y="103" width="134" height="64" rx="11"/>
+                  <text class="svg-kicker" x="405" y="125">TÚNEL CIFRADO</text>
+                  <text class="svg-title" x="405" y="145">VPN WireGuard</text>
+                </g>
+                <g class="node-dest">
+                  <rect class="svg-card" x="392" y="178" width="134" height="64" rx="11"/>
+                  <text class="svg-kicker" x="405" y="200">RESPALDO 3-2-1</text>
+                  <text class="svg-title" x="405" y="220">Debian + Docker</text>
+                </g>
+              </svg>
+
+              <!-- Escena 2: HW (Electrónica, PCB & Firmware) -->
+              <svg class="live-scene" data-live-scene="hw" viewBox="0 0 540 270" role="img" aria-label="Simulador de verificación eléctrica PCB y firmware">
+                <path class="sig-track sig-hw-track" d="M 148 75 H 186"/>
+                <path class="sig-pulse sig-pulse--ok sig-hw-pulse" d="M 148 75 H 186"/>
+                <path class="sig-track sig-hw-track" d="M 148 195 H 186"/>
+                <path class="sig-pulse sig-pulse--cyan sig-hw-pulse sig-delay-1" d="M 148 195 H 186"/>
+                <path class="sig-track sig-hw-track" d="M 354 75 H 392"/>
+                <path class="sig-pulse sig-pulse--ok sig-hw-pulse sig-delay-2" d="M 354 75 H 392"/>
+                <path class="sig-track sig-hw-track" d="M 354 195 H 392"/>
+                <path class="sig-pulse sig-pulse--cyan sig-hw-pulse sig-delay-1" d="M 354 195 H 392"/>
+
+                <!-- Izquierda -->
+                <g>
+                  <rect class="svg-card" x="14" y="34" width="134" height="82" rx="12"/>
+                  <text class="svg-kicker svg-kicker--hw" x="26" y="58">ALIMENTACIÓN</text>
+                  <text class="svg-title" x="26" y="80">24V → 3.3V</text>
+                  <text class="svg-sub" x="26" y="99">Protección TVS</text>
+                </g>
+                <g>
+                  <rect class="svg-card" x="14" y="154" width="134" height="82" rx="12"/>
+                  <text class="svg-kicker" x="26" y="178">ENTRADAS</text>
+                  <text class="svg-title" x="26" y="200">Sensores I2C</text>
+                  <text class="svg-sub" x="26" y="219">Bus RS-485</text>
+                </g>
+
+                <!-- PCB Central -->
+                <g class="node-pcb">
+                  <rect class="svg-core-card svg-pcb-board" x="186" y="32" width="168" height="206" rx="14"/>
+                  <circle class="svg-pcb-pad" cx="200" cy="46" r="4"/>
+                  <circle class="svg-pcb-pad" cx="340" cy="46" r="4"/>
+                  <circle class="svg-pcb-pad" cx="200" cy="224" r="4"/>
+                  <circle class="svg-pcb-pad" cx="340" cy="224" r="4"/>
+
+                  <!-- Pistas internas en ángulo 45° sin cruzar la píldora -->
+                  <path class="svg-pcb-trace" d="M 186 75 H 208 L 222 114 H 234 M 186 195 L 200 150 H 234 M 354 75 H 332 L 318 114 H 306 M 354 195 L 340 150 H 306"/>
+                  <path class="svg-pcb-trace" d="M 270 60 V 96 M 270 164 V 186"/>
+
+                  <!-- Chip MCU -->
+                  <rect class="svg-mcu" x="234" y="96" width="72" height="68" rx="8"/>
+                  <text class="svg-kicker svg-kicker--hw" x="270" y="124" text-anchor="middle">MCU</text>
+                  <text class="svg-core-title svg-core-title--sm" x="270" y="146" text-anchor="middle">ESP32</text>
+
+                  <rect class="svg-pill-box" x="206" y="186" width="128" height="26" rx="8"/>
+                  <text class="svg-pill-txt" id="svgHwState" x="270" y="203" text-anchor="middle">PCB 2 CAPAS · THT</text>
+                  <rect class="hw-scan-line" x="190" y="36" width="160" height="4" rx="2"/>
+                </g>
+
+                <!-- Derecha -->
+                <g>
+                  <rect class="svg-card" x="392" y="34" width="134" height="82" rx="12"/>
+                  <text class="svg-kicker svg-kicker--hw" x="404" y="58">SALIDAS</text>
+                  <text class="svg-title" x="404" y="80">Etapa Relé</text>
+                  <text class="svg-sub" x="404" y="99">Bornera THT</text>
+                </g>
+                <g>
+                  <rect class="svg-card" x="392" y="154" width="134" height="82" rx="12"/>
+                  <text class="svg-kicker" x="404" y="178">MECÁNICA</text>
+                  <text class="svg-title" x="404" y="200">BerdeX 3D</text>
+                  <text class="svg-sub" x="404" y="219">Gabinete Riel DIN</text>
+                </g>
+              </svg>
+
+              <!-- Escena 3: PLC (Automatización & Telemetría NEXUS) -->
+              <svg class="live-scene" data-live-scene="plc" viewBox="0 0 540 270" role="img" aria-label="Simulador de automatización PLC y alertas Telegram NEXUS">
+                <path class="sig-track sig-plc-track" d="M 156 135 H 190"/>
+                <path class="sig-pulse sig-pulse--amber sig-plc-pulse" d="M 156 135 H 190"/>
+
+                <path class="sig-track sig-plc-out" d="M 350 94 H 384"/>
+                <path class="sig-pulse sig-pulse--cyan" d="M 350 94 H 384"/>
+
+                <path class="sig-track sig-plc-tg" d="M 350 192 H 384"/>
+                <path class="sig-pulse sig-pulse--amber sig-tg-pulse" d="M 350 192 H 384"/>
+
+                <!-- Planta & Sensores -->
+                <g>
+                  <rect class="svg-card" x="14" y="34" width="142" height="202" rx="12"/>
+                  <text class="svg-kicker svg-kicker--plc" x="28" y="58">CAMPO</text>
+                  <text class="svg-title" x="28" y="80">Planta &amp; PLC</text>
+                  <rect class="svg-mini-box" x="28" y="96" width="114" height="36" rx="7"/>
+                  <text class="svg-sub-bright" x="38" y="118">Modbus RTU / TCP</text>
+                  <rect class="svg-mini-box" x="28" y="142" width="114" height="36" rx="7"/>
+                  <text class="svg-sub-bright" x="38" y="164">Lazos 4–20 mA</text>
+                  <rect class="svg-mini-box" x="28" y="188" width="114" height="36" rx="7"/>
+                  <text class="svg-sub-bright" x="38" y="210">Variadores VFD</text>
+                </g>
+
+                <!-- Nodo Edge Local -->
+                <g class="node-edge">
+                  <rect class="svg-core-card" x="190" y="34" width="160" height="202" rx="14"/>
+                  <rect class="svg-core-bar svg-core-bar--plc" x="190" y="34" width="160" height="4" rx="2"/>
+                  <circle class="svg-led svg-led-1" cx="210" cy="56" r="3.5"/>
+                  <circle class="svg-led svg-led-2" cx="223" cy="56" r="3.5"/>
+                  <circle class="svg-led svg-led-3" cx="236" cy="56" r="3.5"/>
+                  <text class="svg-kicker svg-kicker--plc" x="270" y="86" text-anchor="middle">EDGE LOCAL-FIRST</text>
+                  <text class="svg-core-title" x="270" y="112" text-anchor="middle">NEXUS</text>
+                  <text class="svg-sub" x="270" y="134" text-anchor="middle">SQLite / FastAPI</text>
+                  <rect class="svg-pill-box" x="204" y="156" width="132" height="28" rx="8"/>
+                  <text class="svg-pill-txt" id="svgPlcState" x="270" y="174" text-anchor="middle">MUESTREO 1 Hz</text>
+                  <text class="svg-sub" x="270" y="212" text-anchor="middle">0 pérdida sin WAN</text>
+                </g>
+
+                <!-- Gráfica HMI -->
+                <g class="node-hmi">
+                  <rect class="svg-card" x="384" y="34" width="142" height="114" rx="12"/>
+                  <text class="svg-kicker" x="398" y="56">HMI WEB</text>
+                  <text class="svg-title" x="398" y="76">Telemetría</text>
+                  <polyline class="plc-wave plc-wave--ok" points="398,128 416,120 434,124 452,108 470,115 488,104 512,110"/>
+                  <polyline class="plc-wave plc-wave--alert" points="398,128 416,124 434,116 452,92 470,96 488,122 512,98"/>
+                </g>
+
+                <!-- Bot Telegram -->
+                <g class="node-tg">
+                  <rect class="svg-card" x="384" y="160" width="142" height="76" rx="12"/>
+                  <text class="svg-kicker svg-kicker--plc" x="398" y="183">BOT TELEGRAM</text>
+                  <text class="svg-title" id="svgTgTitle" x="398" y="205">Canal en línea</text>
+                  <text class="svg-sub" id="svgTgSub" x="398" y="223">Sin alarmas activas</text>
+                </g>
+              </svg>
+
+              <!-- Escena 4: DOC (Manuales & Levantamiento) -->
+              <svg class="live-scene" data-live-scene="doc" viewBox="0 0 540 270" role="img" aria-label="Simulador de levantamiento técnico y manuales PDF A4">
+                <!-- Plano unifilar izquierdo -->
+                <g class="node-doc-plan">
+                  <rect class="svg-core-card" x="14" y="26" width="290" height="218" rx="14"/>
+                  <rect class="svg-core-bar svg-core-bar--doc" x="14" y="26" width="290" height="4" rx="2"/>
+                  <text class="svg-kicker svg-kicker--doc" x="30" y="54">LEVANTAMIENTO UNIFILAR · REV 2.0</text>
+
+                  <path class="sig-track" d="M 108 92 H 154"/>
+                  <path class="sig-pulse sig-pulse--doc" d="M 108 92 H 154"/>
+                  <path class="sig-track" d="M 218 112 V 134"/>
+                  <path class="sig-pulse sig-pulse--doc sig-delay-1" d="M 218 112 V 134"/>
+                  <path class="sig-track" d="M 96 168 V 190 M 222 168 V 190"/>
+                  <path class="sig-pulse sig-pulse--cyan sig-delay-2" d="M 96 168 V 190 M 222 168 V 190"/>
+
+                  <rect class="svg-mini-box" x="32" y="74" width="76" height="36" rx="7"/>
+                  <text class="svg-sub-bright" x="70" y="96" text-anchor="middle">24 VDC</text>
+
+                  <rect class="svg-mini-box" x="154" y="74" width="128" height="36" rx="7"/>
+                  <text class="svg-sub-bright" x="218" y="96" text-anchor="middle">PLC / RELÉS</text>
+
+                  <rect class="svg-pill-box" x="32" y="134" width="250" height="34" rx="8"/>
+                  <text class="svg-pill-txt" id="svgDocBus" x="157" y="155" text-anchor="middle">BORNERA X1:1 .. X1:12</text>
+
+                  <rect class="svg-mini-box" x="32" y="190" width="118" height="34" rx="7"/>
+                  <text class="svg-sub-bright" x="91" y="211" text-anchor="middle">SENSORES</text>
+
+                  <rect class="svg-mini-box" x="164" y="190" width="118" height="34" rx="7"/>
+                  <text class="svg-sub-bright" x="223" y="211" text-anchor="middle">ACTUADORES</text>
+                </g>
+
+                <!-- Checklist derecha -->
+                <g class="node-doc-checks">
+                  <rect class="svg-card" x="322" y="26" width="204" height="64" rx="11"/>
+                  <text class="svg-kicker svg-kicker--doc" x="336" y="48">01 · CAMPO</text>
+                  <text class="svg-title" x="336" y="68">Borneras rotuladas</text>
+                  <text class="svg-doc-badge" id="svgDoc1" x="512" y="54" text-anchor="end">TRAZADO</text>
+
+                  <rect class="svg-card" x="322" y="103" width="204" height="64" rx="11"/>
+                  <text class="svg-kicker svg-kicker--doc" x="336" y="125">02 · INVENTARIO</text>
+                  <text class="svg-title" x="336" y="145">IPs y Backup .rsc</text>
+                  <text class="svg-doc-badge" id="svgDoc2" x="512" y="131" text-anchor="end">LISTO</text>
+
+                  <rect class="svg-card" x="322" y="180" width="204" height="64" rx="11"/>
+                  <text class="svg-kicker svg-kicker--doc" x="336" y="202">03 · ENTREGABLE</text>
+                  <text class="svg-title" x="336" y="222">Manual PDF A4</text>
+                  <text class="svg-doc-badge" id="svgDoc3" x="512" y="208" text-anchor="end">VERSIONADO</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="live-metrics-strip" aria-live="polite">
+              <div class="live-metric-cell">
+                <span id="liveMetric1Label">Enlace Activo</span>
+                <strong id="liveMetric1Val">ISP 1 Fibra</strong>
+              </div>
+              <div class="live-metric-cell">
+                <span id="liveMetric2Label">Conmutación</span>
+                <strong id="liveMetric2Val">Recursiva 1.1.1.1</strong>
+              </div>
+              <div class="live-metric-cell">
+                <span id="liveMetric3Label">POS &amp; VPN</span>
+                <strong id="liveMetric3Val">0 s caída</strong>
+              </div>
+            </div>
+
+            <div class="live-stage-footer">
+              <a href="/redes-mikrotik/" id="heroLiveLink">Ver Redes MikroTik →</a>
+              <a href="https://nexus.ingversia.com" target="_blank" rel="noopener noreferrer" class="live-nexus-link">Demo NEXUS ↗</a>
             </div>
           </aside>
         </div>
@@ -1001,6 +1239,6 @@
     </div>
   </footer>
 
-  <script src="/js/main.js?v=4.0" defer></script>
+  <script src="/js/main.js?v=5.0" defer></script>
 </body>
 </html>

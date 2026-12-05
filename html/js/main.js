@@ -455,6 +455,218 @@
     });
   }
 
+  /* ── 6. SIMULADOR INTERACTIVO EN VIVO DEL HERO ── */
+  const LIVE_MODES = {
+    net: {
+      heading: 'Failover Dual-WAN Recursivo · MikroTik',
+      linkHref: '/redes-mikrotik/',
+      linkText: 'Ver Redes MikroTik →',
+      btnIdle: '⚡ Simular corte WAN 1',
+      btnActive: '↺ Restaurar fibra WAN 1',
+      statusIdle: 'EN VIVO',
+      statusActive: 'FAILOVER ACTIVO',
+      metricsIdle: [
+        ['Enlace Activo', 'ISP 1 Fibra'],
+        ['Conmutación', 'Recursiva 1.1.1.1'],
+        ['POS & VPN', '0 s caída']
+      ],
+      metricsActive: [
+        ['Enlace Activo', 'ISP 2 Respaldo'],
+        ['Traspaso Real', '2.8 s automático'],
+        ['POS & VPN', 'Reconectados']
+      ],
+      svgIdle: {
+        svgWan1State: 'ACTIVA',
+        svgWan1Sub: '1.1.1.1 OK',
+        svgWan2State: 'STANDBY',
+        svgWan2Sub: '8.8.4.4 listo',
+        svgMkState: 'WAN 1 · 1.1.1.1'
+      },
+      svgActive: {
+        svgWan1State: 'CORTE ISP',
+        svgWan1Sub: 'Timeout 1.1.1.1',
+        svgWan2State: 'ACTIVA',
+        svgWan2Sub: '8.8.4.4 en curso',
+        svgMkState: 'WAN 2 · 2.8 s'
+      }
+    },
+    hw: {
+      heading: 'Diseño PCB 1–2 Capas & Armado THT',
+      linkHref: '/electronica-pcb/',
+      linkText: 'Ver Electrónica & PCB →',
+      btnIdle: '▶ Ejecutar test eléctrico',
+      btnActive: '↺ Detener test de banco',
+      statusIdle: 'BANCO LISTO',
+      statusActive: 'TEST PASS',
+      metricsIdle: [
+        ['Diseño PCB', '1–2 Capas · DRC'],
+        ['Microcontrolador', 'ESP32 / RS-485'],
+        ['Mecánica', 'Carcasa BerdeX 3D']
+      ],
+      metricsActive: [
+        ['Riel 3.3 V / 24 V', 'Estable · OK'],
+        ['Soldadura THT', 'Continuidad PASS'],
+        ['Entregable', 'Gerbers + Unidad']
+      ],
+      svgIdle: { svgHwState: 'PCB 2 CAPAS · THT' },
+      svgActive: { svgHwState: 'DRC + BANCO PASS' }
+    },
+    plc: {
+      heading: 'Automatización PLC & Telemetría NEXUS',
+      linkHref: '/automatizacion-plc/',
+      linkText: 'Ver Automatización & PLC →',
+      btnIdle: '▲ Simular umbral de alarma',
+      btnActive: '↺ Normalizar lazo 4–20 mA',
+      statusIdle: 'EDGE 1 Hz',
+      statusActive: 'ALERTA ENVIADA',
+      metricsIdle: [
+        ['Adquisición', 'Modbus + 4–20 mA'],
+        ['Persistencia', 'SQLite Local-First'],
+        ['Licencias', '0 por sensor']
+      ],
+      metricsActive: [
+        ['Evento Campo', 'Pico 18.9 mA'],
+        ['Notificación', 'Telegram 140 ms'],
+        ['Registro', 'Guardado en Edge']
+      ],
+      svgIdle: {
+        svgPlcState: 'MUESTREO 1 Hz',
+        svgTgTitle: 'Canal en línea',
+        svgTgSub: 'Sin alarmas activas'
+      },
+      svgActive: {
+        svgPlcState: 'UMBRAL SUPERADO',
+        svgTgTitle: '⚠ Alerta 140 ms',
+        svgTgSub: 'Acuse vía Telegram'
+      }
+    },
+    doc: {
+      heading: 'Levantamiento Inverso & Manuales PDF A4',
+      linkHref: '/manuales/',
+      linkText: 'Ver Manuales Técnicos →',
+      btnIdle: '✓ Auditar tablero completo',
+      btnActive: '↺ Reiniciar vista de plano',
+      statusIdle: 'BORRADOR REV 2',
+      statusActive: '100 % AUDITADO',
+      metricsIdle: [
+        ['Cobertura', 'Cable a cable'],
+        ['Planos', 'Unifilar + Red'],
+        ['Formato', 'Manual PDF A4']
+      ],
+      metricsActive: [
+        ['Borneras X1', '12/12 rotuladas'],
+        ['Respaldo', '.rsc + BOM al día'],
+        ['Auditoría', 'Lista para equipo']
+      ],
+      svgIdle: {
+        svgDocBus: 'BORNERA X1:1 .. X1:12',
+        svgDoc1: 'TRAZADO',
+        svgDoc2: 'LISTO',
+        svgDoc3: 'VERSIONADO'
+      },
+      svgActive: {
+        svgDocBus: 'X1:1..12 VERIFICADAS ✓',
+        svgDoc1: 'ROTULADO ✓',
+        svgDoc2: 'ARCHIVADO ✓',
+        svgDoc3: 'APROBADO ✓'
+      }
+    }
+  };
+
+  function initHeroLiveStage() {
+    const stage = document.getElementById('heroLiveStage');
+    if (!stage) return;
+
+    const tabs = Array.from(stage.querySelectorAll('.live-tab[data-live-tab]'));
+    const scenes = Array.from(stage.querySelectorAll('.live-scene[data-live-scene]'));
+    const statusEl = document.getElementById('heroLiveStatus');
+    const headingEl = document.getElementById('heroLiveHeading');
+    const simBtn = document.getElementById('heroLiveSimBtn');
+    const linkEl = document.getElementById('heroLiveLink');
+    const metrics = [
+      [document.getElementById('liveMetric1Label'), document.getElementById('liveMetric1Val')],
+      [document.getElementById('liveMetric2Label'), document.getElementById('liveMetric2Val')],
+      [document.getElementById('liveMetric3Label'), document.getElementById('liveMetric3Val')]
+    ];
+
+    const state = {
+      mode: 'net',
+      sim: false
+    };
+
+    function renderStage() {
+      const cfg = LIVE_MODES[state.mode];
+      if (!cfg) return;
+
+      stage.dataset.mode = state.mode;
+      stage.classList.toggle('is-sim', state.sim);
+
+      tabs.forEach((tab) => {
+        const active = tab.dataset.liveTab === state.mode;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      scenes.forEach((scene) => {
+        scene.classList.toggle('is-active', scene.dataset.liveScene === state.mode);
+      });
+
+      if (headingEl) headingEl.textContent = cfg.heading;
+      if (statusEl) statusEl.textContent = state.sim ? cfg.statusActive : cfg.statusIdle;
+      if (simBtn) {
+        simBtn.textContent = state.sim ? cfg.btnActive : cfg.btnIdle;
+        simBtn.setAttribute('aria-pressed', state.sim ? 'true' : 'false');
+      }
+      if (linkEl) {
+        linkEl.href = cfg.linkHref;
+        linkEl.textContent = cfg.linkText;
+      }
+
+      const activeMetrics = state.sim ? cfg.metricsActive : cfg.metricsIdle;
+      metrics.forEach(([labelEl, valEl], idx) => {
+        const pair = activeMetrics[idx];
+        if (!pair) return;
+        if (labelEl) labelEl.textContent = pair[0];
+        if (valEl) valEl.textContent = pair[1];
+      });
+
+      const svgMap = state.sim ? cfg.svgActive : cfg.svgIdle;
+      Object.entries(svgMap).forEach(([id, text]) => {
+        const node = document.getElementById(id);
+        if (node) node.textContent = text;
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => {
+        const nextMode = tab.dataset.liveTab;
+        if (!LIVE_MODES[nextMode]) return;
+        state.mode = nextMode;
+        state.sim = false;
+        renderStage();
+      });
+
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+        event.preventDefault();
+        const dir = event.key === 'ArrowRight' ? 1 : -1;
+        const nextTab = tabs[(index + dir + tabs.length) % tabs.length];
+        if (!nextTab) return;
+        state.mode = nextTab.dataset.liveTab;
+        state.sim = false;
+        renderStage();
+        nextTab.focus();
+      });
+    });
+
+    simBtn?.addEventListener('click', () => {
+      state.sim = !state.sim;
+      renderStage();
+    });
+
+    renderStage();
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initFloatingNavbar();
     initNavDropdown();
@@ -462,5 +674,6 @@
     initScrollReveal();
     initSpotlightCards();
     initDiagnosticBuilder();
+    initHeroLiveStage();
   });
 })();

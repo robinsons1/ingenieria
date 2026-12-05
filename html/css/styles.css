@@ -1280,6 +1280,612 @@ button, input, textarea, select {
   text-decoration: underline;
 }
 
+/* ── CONSOLA INTERACTIVA VIVA DEL HERO (.hero-live-stage · #06080E) ── */
+.hero-live-stage {
+  position: relative;
+  background: radial-gradient(circle at 82% 14%, rgba(6, 182, 212, 0.16) 0%, rgba(6, 8, 14, 0) 52%), var(--bg-dark);
+  border: 1px solid rgba(6, 182, 212, 0.34);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 24px 60px rgba(6, 8, 14, 0.26);
+  overflow: hidden;
+  color: var(--text-on-dark);
+  transition: border-color 0.25s ease;
+}
+
+.hero-live-stage[data-mode="hw"] {
+  background: radial-gradient(circle at 82% 14%, rgba(52, 211, 153, 0.14) 0%, rgba(6, 8, 14, 0) 52%), var(--bg-dark);
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+.hero-live-stage[data-mode="plc"] {
+  background: radial-gradient(circle at 82% 14%, rgba(245, 158, 11, 0.14) 0%, rgba(6, 8, 14, 0) 52%), var(--bg-dark);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.hero-live-stage[data-mode="doc"] {
+  background: radial-gradient(circle at 82% 14%, rgba(167, 139, 250, 0.15) 0%, rgba(6, 8, 14, 0) 52%), var(--bg-dark);
+  border-color: rgba(167, 139, 250, 0.35);
+}
+
+.live-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.live-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.live-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  color: var(--text-on-dark-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.live-tab:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.live-tab.is-active {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.34);
+}
+
+.live-tab-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.live-tab-dot--net { background: var(--pillar-net-dot); }
+.live-tab-dot--hw  { background: var(--pillar-hw-dot); }
+.live-tab-dot--plc { background: var(--pillar-plc-dot); }
+.live-tab-dot--doc { background: var(--pillar-doc-dot); }
+
+.live-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #6EE7B7;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.live-status-pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34D399;
+  animation: pulseRing 2s ease-out infinite;
+}
+
+.hero-live-stage.is-sim .live-status-pill {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #FCD34D;
+}
+
+.hero-live-stage.is-sim .live-status-pill::before {
+  background: #F59E0B;
+}
+
+.live-control-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.live-heading {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.live-sim-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 9999px;
+  background: var(--eng-cyan);
+  border: 1px solid var(--eng-cyan);
+  color: #06080E;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.45);
+  animation: btnBeacon 3s ease-in-out infinite;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.live-sim-btn:hover {
+  transform: translateY(-1px);
+  background: #22D3EE;
+  border-color: #22D3EE;
+}
+
+.hero-live-stage.is-sim .live-sim-btn {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: #F59E0B;
+  color: #FDE68A;
+  animation: none;
+}
+
+.hero-live-stage.is-sim .live-sim-btn:hover {
+  background: rgba(245, 158, 11, 0.28);
+}
+
+.live-svg-wrap {
+  position: relative;
+  padding: 10px 12px;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.live-scene {
+  display: none;
+  width: 100%;
+  height: auto;
+}
+
+.live-scene.is-active {
+  display: block;
+}
+
+/* Elementos SVG internos */
+.svg-card {
+  fill: #0B1220;
+  stroke: rgba(148, 163, 184, 0.22);
+  stroke-width: 1.25;
+  transition: stroke 0.28s ease, fill 0.28s ease;
+}
+
+.svg-core-card {
+  fill: #0D1628;
+  stroke: rgba(6, 182, 212, 0.55);
+  stroke-width: 1.5;
+  transition: stroke 0.28s ease, fill 0.28s ease;
+}
+
+.svg-pcb-board {
+  fill: #0A1B2E;
+  stroke: rgba(52, 211, 153, 0.55);
+}
+
+.svg-core-bar {
+  fill: #06B6D4;
+}
+
+.svg-core-bar--plc {
+  fill: #F59E0B;
+}
+
+.svg-core-bar--doc {
+  fill: #A78BFA;
+}
+
+.svg-mini-box {
+  fill: #060B15;
+  stroke: rgba(148, 163, 184, 0.2);
+  stroke-width: 1;
+}
+
+.svg-pill-box {
+  fill: rgba(6, 182, 212, 0.14);
+  stroke: rgba(6, 182, 212, 0.45);
+  stroke-width: 1;
+  transition: fill 0.25s ease, stroke 0.25s ease;
+}
+
+.svg-pill-txt {
+  fill: #22D3EE;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.svg-kicker {
+  fill: #22D3EE;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.svg-kicker--hw  { fill: #34D399; }
+.svg-kicker--plc { fill: #F59E0B; }
+.svg-kicker--doc { fill: #A78BFA; }
+
+.svg-title {
+  fill: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.svg-core-title {
+  fill: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.svg-core-title--sm {
+  font-size: 14px;
+}
+
+.svg-sub {
+  fill: #8B95A7;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+
+.svg-sub-bright {
+  fill: #E2E8F0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.svg-badge-bg {
+  fill: rgba(16, 185, 129, 0.18);
+  stroke: rgba(52, 211, 153, 0.45);
+  stroke-width: 1;
+  transition: fill 0.25s ease, stroke 0.25s ease;
+}
+
+.svg-badge-txt {
+  fill: #6EE7B7;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+.node-wan2 .svg-badge-bg {
+  fill: rgba(148, 163, 184, 0.14);
+  stroke: rgba(148, 163, 184, 0.3);
+}
+
+.node-wan2 .svg-badge-txt {
+  fill: #CBD5E1;
+}
+
+/* LEDs Router / Edge */
+.svg-led {
+  fill: #34D399;
+}
+
+.svg-led-1 { animation: ledBlink 1.8s infinite; }
+.svg-led-2 { fill: #22D3EE; animation: ledBlink 2.3s infinite 0.4s; }
+.svg-led-3 { animation: ledBlink 1.5s infinite 0.8s; }
+.svg-led-4 { fill: #F59E0B; animation: ledBlink 2.7s infinite 0.2s; }
+
+/* Trazos y paquetes animados */
+.sig-track {
+  fill: none;
+  stroke: rgba(148, 163, 184, 0.25);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: stroke 0.28s ease, opacity 0.28s ease;
+}
+
+.sig-pulse {
+  fill: none;
+  stroke: #22D3EE;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 9 20;
+  animation: packetFlow 1.3s linear infinite;
+  transition: stroke 0.25s ease, opacity 0.25s ease;
+}
+
+.sig-pulse--ok    { stroke: #34D399; }
+.sig-pulse--amber { stroke: #F59E0B; }
+.sig-pulse--doc   { stroke: #A78BFA; }
+
+.sig-delay-1 { animation-delay: -0.45s; }
+.sig-delay-2 { animation-delay: -0.9s; }
+
+/* Estado inicial WAN 2 en Standby (flujo suave apagado hasta failover) */
+.sig-wan2-pulse {
+  opacity: 0.2;
+  animation-duration: 3s;
+}
+
+/* Estados .is-sim para NET (Corte WAN 1 -> Failover WAN 2) */
+.hero-live-stage.is-sim .node-wan1 .svg-card {
+  fill: #1A0B10;
+  stroke: rgba(239, 68, 68, 0.65);
+}
+
+.hero-live-stage.is-sim .node-wan1 .svg-badge-bg {
+  fill: rgba(239, 68, 68, 0.2);
+  stroke: #EF4444;
+}
+
+.hero-live-stage.is-sim .node-wan1 .svg-badge-txt {
+  fill: #FCA5A5;
+}
+
+.hero-live-stage.is-sim .sig-wan1 {
+  stroke: rgba(239, 68, 68, 0.55);
+  stroke-dasharray: 4 5;
+}
+
+.hero-live-stage.is-sim .sig-wan1-pulse {
+  opacity: 0;
+}
+
+.hero-live-stage.is-sim .node-wan2 .svg-card {
+  fill: #071A15;
+  stroke: #34D399;
+}
+
+.hero-live-stage.is-sim .node-wan2 .svg-badge-bg {
+  fill: rgba(16, 185, 129, 0.22);
+  stroke: #34D399;
+}
+
+.hero-live-stage.is-sim .node-wan2 .svg-badge-txt {
+  fill: #6EE7B7;
+}
+
+.hero-live-stage.is-sim .sig-wan2 {
+  stroke: rgba(52, 211, 153, 0.5);
+}
+
+.hero-live-stage.is-sim .sig-wan2-pulse {
+  opacity: 1;
+  animation-duration: 0.9s;
+}
+
+.hero-live-stage.is-sim .sig-out-pulse {
+  stroke: #34D399;
+}
+
+.hero-live-stage.is-sim .node-core .svg-pill-box {
+  fill: rgba(16, 185, 129, 0.16);
+  stroke: #34D399;
+}
+
+.hero-live-stage.is-sim .node-core .svg-pill-txt {
+  fill: #6EE7B7;
+}
+
+/* Escena HW (PCB + MCU + Escáner) */
+.svg-pcb-pad {
+  fill: #F59E0B;
+  stroke: #0F2A5C;
+  stroke-width: 1.5;
+}
+
+.svg-pcb-trace {
+  fill: none;
+  stroke: rgba(52, 211, 153, 0.55);
+  stroke-width: 1.6;
+}
+
+.svg-mcu {
+  fill: #060B15;
+  stroke: #34D399;
+  stroke-width: 1.5;
+}
+
+.hw-scan-line {
+  fill: #34D399;
+  opacity: 0;
+}
+
+.hero-live-stage.is-sim .hw-scan-line {
+  opacity: 0.85;
+  animation: pcbScan 2.2s ease-in-out infinite;
+}
+
+.hero-live-stage.is-sim .node-pcb .svg-pill-box {
+  fill: rgba(16, 185, 129, 0.2);
+  stroke: #34D399;
+}
+
+.hero-live-stage.is-sim .node-pcb .svg-pill-txt {
+  fill: #6EE7B7;
+}
+
+/* Escena PLC (Onda HMI + Telegram) */
+.plc-wave {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.plc-wave--ok {
+  stroke: #22D3EE;
+}
+
+.plc-wave--alert {
+  stroke: #F59E0B;
+  opacity: 0;
+}
+
+.sig-tg-pulse {
+  opacity: 0.25;
+}
+
+.hero-live-stage.is-sim .plc-wave--ok {
+  opacity: 0;
+}
+
+.hero-live-stage.is-sim .plc-wave--alert {
+  opacity: 1;
+}
+
+.hero-live-stage.is-sim .sig-tg-pulse {
+  opacity: 1;
+  animation-duration: 0.8s;
+}
+
+.hero-live-stage.is-sim .node-tg .svg-card {
+  fill: #1A1306;
+  stroke: #F59E0B;
+}
+
+.hero-live-stage.is-sim .node-edge .svg-pill-box {
+  fill: rgba(245, 158, 11, 0.16);
+  stroke: #F59E0B;
+}
+
+.hero-live-stage.is-sim .node-edge .svg-pill-txt {
+  fill: #FCD34D;
+}
+
+/* Escena DOC (Plano + Auditoría) */
+.svg-doc-badge {
+  fill: #A78BFA;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+.hero-live-stage.is-sim .node-doc-checks .svg-card {
+  fill: #071A15;
+  stroke: rgba(52, 211, 153, 0.5);
+}
+
+.hero-live-stage.is-sim .svg-doc-badge {
+  fill: #6EE7B7;
+}
+
+/* Franja de 3 métricas en vivo */
+.live-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.live-metric-cell {
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-right: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.live-metric-cell:last-child {
+  border-right: none;
+}
+
+.live-metric-cell span {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-on-dark-muted);
+}
+
+.live-metric-cell strong {
+  font-family: var(--font-display);
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.live-stage-footer {
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.35);
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.8rem;
+}
+
+.live-stage-footer a {
+  color: #22D3EE;
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.live-stage-footer a:hover {
+  text-decoration: underline;
+}
+
+.live-stage-footer .live-nexus-link {
+  color: var(--text-on-dark-muted);
+}
+
+.live-stage-footer .live-nexus-link:hover {
+  color: #FFFFFF;
+}
+
+@keyframes packetFlow {
+  from { stroke-dashoffset: 29; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes ledBlink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+
+@keyframes pcbScan {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(194px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes pulseRing {
+  0%   { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
+  70%  { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+
+@keyframes btnBeacon {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.45); }
+  50%      { box-shadow: 0 0 0 6px rgba(6, 182, 212, 0); }
+}
+
 /* ── HERO SUBPÁGINAS ── */
 .subpage-hero {
   min-height: 100svh;
@@ -3064,6 +3670,34 @@ html.has-scroll-reveal .reveal-on-scroll.is-revealed {
   }
 }
 
+@media (max-width: 560px) {
+  .live-control-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .live-sim-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .live-metrics-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .live-metric-cell {
+    border-right: none;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .live-metric-cell:last-child {
+    border-bottom: none;
+  }
+}
+
 @media (max-width: 520px) {
   .metric-list,
   #diagModeChips {
@@ -3079,6 +3713,14 @@ html.has-scroll-reveal .reveal-on-scroll.is-revealed {
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+
+  .sig-pulse,
+  .svg-led,
+  .hw-scan-line,
+  .live-status-pill::before,
+  .live-sim-btn {
+    animation: none !important;
   }
 
   html.has-scroll-reveal .reveal-on-scroll {
